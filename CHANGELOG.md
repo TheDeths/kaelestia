@@ -1,0 +1,10 @@
+# Historial de cambios
+
+## Pendiente
+
+## v0.1.0
+
+- Captura por componentes de los ajustes de CachyOS, con selección opcional de paquetes y archivos administrativos.
+- Instalación de un componente o del conjunto de ajustes de usuario, con vista previa y respaldos antes de escribir.
+- Recuperación de la instalación anterior y conservación de ediciones posteriores.
+- Publicación privada en GitHub y distribución de la herramienta con notas de versión y una suma SHA-256.
