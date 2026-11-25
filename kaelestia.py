@@ -24,12 +24,18 @@ LOCAL = HOME / ".local/state/kaelestia"
 SYSTEM_STATE = Path("/var/backups/kaelestia")
 ECO_HELPER = ".local/bin/eco-mode"
 ECO_SERVICE = ".config/quickshell/caelestia/services/Eco.qml"
+SCRIPTS = {
+    "caelestia": (".local/bin/gamemode-profile", ".local/bin/caelestia-video-thumb"),
+    "hyprland": (".local/bin/hypr-dpms", ".local/bin/panic-soft", ".local/bin/toggle_focus.sh",
+                 ".local/bin/noctalia/screenshot", ".local/bin/noctalia/color-picker"),
+}
+SCRIPT_PATHS = {ECO_HELPER}.union(*SCRIPTS.values())
 FISH_CONFIG = ".config/fish"
 FISH_DATA = ".local/share/caelestia/fish"
 FISH_REL_LINK = os.path.relpath(FISH_DATA, Path(FISH_CONFIG).parent)
 GROUPS = {
-    "caelestia": (".config/quickshell/caelestia", ".config/caelestia", ECO_HELPER),
-    "hyprland": (".config/hypr",),
+    "caelestia": (".config/quickshell/caelestia", ".config/caelestia", ECO_HELPER, *SCRIPTS["caelestia"]),
+    "hyprland": (".config/hypr", *SCRIPTS["hyprland"]),
     "fish": (FISH_CONFIG,),
     "terminal": (".config/kitty", ".config/alacritty", ".config/foot", ".config/ghostty/config",
                  ".config/starship.toml", ".config/fastfetch/config.jsonc"),
@@ -130,7 +136,7 @@ def checked_rel(group, rel):
     roots = (FISH_CONFIG, FISH_DATA) if group == "fish" else GROUPS.get(group, ())
     if (group not in GROUPS or (group == "fish" and rel in roots) or p.is_absolute() or ".." in p.parts or p.as_posix() != rel or
             any(ord(c) < 32 for c in rel) or
-            not any(rel == root or (root != ECO_HELPER and rel.startswith(root + "/")) for root in roots)):
+            not any(rel == root or (root not in SCRIPT_PATHS and rel.startswith(root + "/")) for root in roots)):
         fail(f"Ruta fuera de la selección: {rel!r}")
     return p
 
@@ -153,12 +159,13 @@ def scan(group, start, skipped):
     def visit(p):
         try:
             t = kind(p)
+            rel = str(p.relative_to(base))
             if t == "link":
                 omit(p, "enlace simbólico")
             elif excluded(p.name):
                 omit(p, "nombre excluido")
             elif t == "dir":
-                if p == base / ECO_HELPER:
+                if rel in SCRIPT_PATHS:
                     omit(p, "se esperaba un archivo ejecutable")
                     return
                 for child in sorted(p.iterdir()):
@@ -169,8 +176,7 @@ def scan(group, start, skipped):
                     omit(p, "formato fuera de la selección de Fish")
                     return
                 license_file = group == "caelestia" and p.name.split(".")[0].upper() in {"LICENSE", "LICENCE", "COPYING", "NOTICE"}
-                eco_helper = group == "caelestia" and p == base / ECO_HELPER
-                if not (eco_helper or license_file or fish_format) and p.suffix.lower().lstrip(".") not in EXT and p.name not in SPECIAL:
+                if not (rel in SCRIPT_PATHS or license_file or fish_format) and p.suffix.lower().lstrip(".") not in EXT and p.name not in SPECIAL:
                     omit(p, "formato fuera de selección")
                     return
                 if p.stat().st_nlink != 1:
@@ -188,11 +194,10 @@ def scan(group, start, skipped):
                 if SECRET.search(txt) or INLINE_SECRET.search(txt) or HOME_MARK in txt:
                     omit(p, "revisar posibles credenciales o marcador reservado")
                     return
-                rel = str(p.relative_to(base))
                 if group != "sistema":
                     txt = txt.replace(str(HOME) + "/", HOME_MARK + "/")
                 mode = stat.S_IMODE(p.stat().st_mode) & 0o777
-                if eco_helper and (not data.startswith(b"#!") or not mode & stat.S_IXUSR):
+                if rel == ECO_HELPER and (not data.startswith(b"#!") or not mode & stat.S_IXUSR):
                     omit(p, "eco-mode debe ser un script ejecutable por el usuario")
                     return
                 yield rel, txt.encode(), mode
@@ -290,6 +295,8 @@ Kaelestia es una configuración personal basada en Caelestia. Conserva las licen
 
 ## Pendiente
 
+- La captura incluye siete scripts de Caelestia e Hyprland con sus permisos. `completar-scripts` los incorpora también a una captura anterior.
+
 - Fish reconoce el perfil enlazado de Caelestia, lo incorpora a capturas anteriores con `completar-fish` y restablece el enlace en equipos nuevos.
 
 - El componente Caelestia incluye el ejecutable de Eco y permite incorporarlo a una captura anterior con `completar-eco`.
@@ -353,6 +360,21 @@ set kit (mktemp -d)
 and gh repo clone TheDeths/kaelestia "$kit"
 and python3 "$kit/kaelestia.py" completar-eco --repo "$captura"
 ~~~
+
+## Scripts de GameMode, fondos y atajos
+
+La captura busca siete scripts concretos en `~/.local/bin/`. El componente `caelestia` guarda `gamemode-profile` y `caelestia-video-thumb`. El componente `hyprland` guarda `hypr-dpms`, `panic-soft`, `toggle_focus.sh`, `noctalia/screenshot` y `noctalia/color-picker`. El manifiesto registra sus permisos de origen. Los scripts se restauran con el componente que los usa.
+
+Para añadirlos a una captura anterior, usa la herramienta actual y la ruta de la captura en `$captura`.
+
+~~~fish
+set kit (mktemp -d)
+and gh repo clone TheDeths/kaelestia "$kit"
+and python3 "$kit/kaelestia.py" completar-scripts --repo "$captura"
+and git -C "$captura" diff --cached -- home/.local/bin
+~~~
+
+El comando muestra cuántos de los siete scripts están en la captura. Si omite alguno, indica la ruta y el motivo. Puedes repetirlo después de revisar la omisión. El atajo que llama a `noctalia/center-window` requiere que ese script esté presente en el equipo. Fish admite un archivo opcional `~/.config/caelestia/user-config.fish`.
 
 ## Aplicar ajustes
 
@@ -749,13 +771,16 @@ def document(repo):
     legacy = {
         "kaelestia.py": {"9e271e7568ed92c3b7f7abe4324d927fd08bd244bb5673de5592517ae391273f",
                          "e0a00263987df8169e9b9cc7817b81e60f9db49e8e6291aaaa7cc5572724728a",
-                         "b611c6805e8ed89d4dcd37e949195df100d59a9a3e4629cdefae874391ef720d"},
+                         "b611c6805e8ed89d4dcd37e949195df100d59a9a3e4629cdefae874391ef720d",
+                         "c1b36ff2cb392befe03ec468e90f84b3083919b47025cf622179b6d251fb5148"},
         "docs/PUBLICACION.md": {"fcb2b77f7987e2c016ae87244c7c8d6f616acb8d507d63efac677c4a0af90043"},
         "README.md": {"57a1acfcf261db293c88b14b229e5d2520fa0d1440cecc86474188339de4b500"},
         "CHANGELOG.md": {"ab86e8ff5455ba88c07a323dc47ae9241554a716370debecc47058b1f6017332",
-                         "deaad05d173cb8debece9630637f8014495bc92aa87b7fb67eaaf3643cebf67b"},
+                         "deaad05d173cb8debece9630637f8014495bc92aa87b7fb67eaaf3643cebf67b",
+                         "61cc6c9c3365db203abbc1fa53b0d831358abfa3fafcac57c481479c5ec42f0d"},
         "docs/INSTALACION.md": {"3a4df74f6a4baadae0f8b8db1aee824c5d210a026e88747187b183b9356b5e39",
-                                "e003430bd11703408772c129168e4751938f14b290e0ce50d2e5b32421779c54"},
+                                "e003430bd11703408772c129168e4751938f14b290e0ce50d2e5b32421779c54",
+                                "5722f6441e1348e508a8ad7743d7178d52f3fa6d94bda1517bcdde0e53751577"},
     }
     files = {name: contents.encode("utf-8") for name, contents in DOCUMENTS.items()}
     files["kaelestia.py"] = SOURCE.read_bytes()
@@ -783,34 +808,37 @@ def document(repo):
         git_run(repo, "add", "--", *stage)
     print("Guías y herramienta revisadas. Comprueba git diff --cached.")
 
-def complete_component(repo, group):
+def complete_component(repo, component):
     repo = repo.resolve()
     manifest_file = repo / "kaelestia.json"
     if kind(manifest_file) != "file":
         fail("Se necesita el manifiesto regular de una captura existente.")
     entries = manifest(repo)
-    known = {e["ruta"]: e for e in entries if e["grupo"] == group}
-    if group == "fish":
+    known = {(e["grupo"], e["ruta"]): e for e in entries}
+    if component == "fish":
         skipped = []
-        candidates = {rel: (data, mode) for rel, data, mode in scan(group, FISH_CONFIG, skipped)}
+        candidates = {("fish", rel): (data, mode) for rel, data, mode in scan("fish", FISH_CONFIG, skipped)}
         report_omissions(skipped)
         if not candidates:
             fail("No se encontró ningún ajuste exportable de Fish.")
-        if len({rel.startswith(FISH_DATA + "/") for rel in (*known, *candidates)}) > 1:
+        if len({rel.startswith(FISH_DATA + "/") for group, rel in (*known, *candidates) if group == "fish"}) > 1:
             fail("La ubicación de Fish cambió respecto a la captura. Revisa ambas ubicaciones.")
+    elif component == "scripts":
+        candidates = {(group, rel): None for group, names in SCRIPTS.items() for rel in names}
     else:
-        candidates = {ECO_SERVICE: None, ECO_HELPER: None}
+        candidates = {("caelestia", rel): None for rel in (ECO_SERVICE, ECO_HELPER)}
     additions = []
     paths = []
-    for rel, contents in candidates.items():
+    omitted = []
+    for (group, rel), contents in candidates.items():
         name = key_for(group, rel)
         path = repo / name
         clean_parts(repo, path)
         target = kind(path)
-        if rel in known:
+        if (group, rel) in known:
             if target != "file":
                 fail("El manifiesto ya contiene este archivo, pero falta en la captura: " + name)
-            if rel == ECO_HELPER and not known[rel]["modo"] & stat.S_IXUSR:
+            if rel == ECO_HELPER and not known[group, rel]["modo"] & stat.S_IXUSR:
                 fail("El modo registrado para eco-mode no permite ejecutarlo.")
             # Si el proceso se interrumpió después de guardar el manifiesto,
             # puede quedar el archivo nuevo sin añadir al índice.
@@ -824,6 +852,10 @@ def complete_component(repo, group):
             rows = list(scan(group, rel, skipped)) if kind(HOME / rel) != "dir" else []
             if len(rows) != 1 or rows[0][0] != rel:
                 reason = skipped[0][0] if skipped else "ausente o no es un archivo regular"
+                if component == "scripts" and target == "missing":
+                    omitted.append((reason, name))
+                    print(f"Omitido {rel} ({reason}).")
+                    continue
                 fail(f"No se pudo incorporar {rel} ({reason}).")
             _, data, mode = rows[0]
         else:
@@ -831,20 +863,26 @@ def complete_component(repo, group):
         if target == "file" and path.read_bytes() != data:
             fail("La copia local contiene otra versión. Revisa " + name)
         paths.append(name)
-        additions.append((rel, data, mode))
+        additions.append((group, rel, data, mode))
 
     # Primero validamos los archivos. Una interrupción antes de escribir el
     # manifiesto deja copias que se pueden reconocer por su contenido al reintentar.
+    report_omissions(omitted)
+    if len(omitted) == len(candidates):
+        fail("No se encontró ningún script exportable.")
     document(repo)
     if additions:
         obj = json.loads(manifest_file.read_bytes())
-        for rel, data, mode in additions:
+        for group, rel, data, mode in additions:
             atomic(repo / key_for(group, rel), data, 0o755 if mode & 0o111 else 0o644)
             obj["archivos"].append({"grupo": group, "ruta": rel, "modo": mode})
         save_json(manifest_file, obj)
     git_run(repo, "add", "--", "kaelestia.json", *paths)
-    label = "Fish" if group == "fish" else "Eco"
-    print(f"{label} incluido. {len(entries) + len(additions)} archivos de configuración en {repo}.")
+    if component == "scripts":
+        print(f"Scripts incluidos: {len(candidates) - len(omitted)} de {len(candidates)}.")
+    else:
+        print("Fish incluido." if component == "fish" else "Eco incluido.")
+    print(f"{len(entries) + len(additions)} archivos de configuración en {repo}.")
 
 TARGET = "TheDeths/kaelestia"
 API = "repos/" + TARGET
@@ -1034,7 +1072,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="accion", required=True)
     commands.add_parser("inventario", help="muestra nombres de componentes y distribución")
-    for action in ["preparar", "instalar", "recuperar", "paquetes", "publicar", "documentar", "completar-eco", "completar-fish", "release"]:
+    for action in ["preparar", "instalar", "recuperar", "paquetes", "publicar", "documentar", "completar-eco", "completar-fish", "completar-scripts", "release"]:
         p = commands.add_parser(action)
         default = SOURCE.parent if action == "release" and (SOURCE.parent / "CHANGELOG.md").is_file() else DEFAULT_REPO
         p.add_argument("--repo", type=Path, default=default)
@@ -1061,10 +1099,11 @@ def main():
     if args.accion == "documentar":
         document(args.repo)
         return
-    if args.accion in {"completar-fish", "completar-eco"}:
+    if args.accion in {"completar-fish", "completar-eco", "completar-scripts"}:
         if os.geteuid() == 0:
             fail(f"Ejecuta {args.accion} con tu usuario habitual, sin sudo.")
-        complete_component(args.repo, "fish" if args.accion == "completar-fish" else "caelestia")
+        with locked(LOCAL):
+            complete_component(args.repo, args.accion.removeprefix("completar-"))
         return
     if args.accion == "release":
         release(args.repo, args.etiqueta)

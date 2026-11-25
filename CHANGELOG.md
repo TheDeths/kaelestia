@@ -2,6 +2,8 @@
 
 ## Pendiente
 
+- La captura incluye siete scripts de Caelestia e Hyprland con sus permisos. `completar-scripts` los incorpora también a una captura anterior.
+
 - Fish reconoce el perfil enlazado de Caelestia, lo incorpora a capturas anteriores con `completar-fish` y restablece el enlace en equipos nuevos.
 
 - El componente Caelestia incluye el ejecutable de Eco y permite incorporarlo a una captura anterior con `completar-eco`.

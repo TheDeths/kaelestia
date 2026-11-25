@@ -51,6 +51,21 @@ and gh repo clone TheDeths/kaelestia "$kit"
 and python3 "$kit/kaelestia.py" completar-eco --repo "$captura"
 ~~~
 
+## Scripts de GameMode, fondos y atajos
+
+La captura busca siete scripts concretos en `~/.local/bin/`. El componente `caelestia` guarda `gamemode-profile` y `caelestia-video-thumb`. El componente `hyprland` guarda `hypr-dpms`, `panic-soft`, `toggle_focus.sh`, `noctalia/screenshot` y `noctalia/color-picker`. El manifiesto registra sus permisos de origen. Los scripts se restauran con el componente que los usa.
+
+Para añadirlos a una captura anterior, usa la herramienta actual y la ruta de la captura en `$captura`.
+
+~~~fish
+set kit (mktemp -d)
+and gh repo clone TheDeths/kaelestia "$kit"
+and python3 "$kit/kaelestia.py" completar-scripts --repo "$captura"
+and git -C "$captura" diff --cached -- home/.local/bin
+~~~
+
+El comando muestra cuántos de los siete scripts están en la captura. Si omite alguno, indica la ruta y el motivo. Puedes repetirlo después de revisar la omisión. El atajo que llama a `noctalia/center-window` requiere que ese script esté presente en el equipo. Fish admite un archivo opcional `~/.config/caelestia/user-config.fish`.
+
 ## Aplicar ajustes
 
 ~~~fish
