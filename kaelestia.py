@@ -22,8 +22,10 @@ SOURCE = Path(__file__).resolve()
 DEFAULT_REPO = SOURCE.parent if (SOURCE.parent / "kaelestia.json").is_file() else HOME / "kaelestia"
 LOCAL = HOME / ".local/state/kaelestia"
 SYSTEM_STATE = Path("/var/backups/kaelestia")
+ECO_HELPER = ".local/bin/eco-mode"
+ECO_SERVICE = ".config/quickshell/caelestia/services/Eco.qml"
 GROUPS = {
-    "caelestia": (".config/quickshell/caelestia", ".config/caelestia"),
+    "caelestia": (".config/quickshell/caelestia", ".config/caelestia", ECO_HELPER),
     "hyprland": (".config/hypr",),
     "fish": (".config/fish",),
     "terminal": (".config/kitty", ".config/alacritty", ".config/foot", ".config/ghostty/config",
@@ -120,7 +122,7 @@ def checked_rel(group, rel):
     p = Path(rel)
     if (group not in GROUPS or p.is_absolute() or ".." in p.parts or p.as_posix() != rel or
             any(ord(c) < 32 for c in rel) or
-            not any(rel == root or rel.startswith(root + "/") for root in GROUPS[group])):
+            not any(rel == root or (root != ECO_HELPER and rel.startswith(root + "/")) for root in GROUPS[group])):
         fail(f"Ruta fuera de la selección: {rel!r}")
     return p
 
@@ -142,11 +144,15 @@ def scan(group, start, skipped):
             elif excluded(p.name):
                 omit(p, "nombre excluido")
             elif t == "dir":
+                if p == base / ECO_HELPER:
+                    omit(p, "se esperaba un archivo ejecutable")
+                    return
                 for child in sorted(p.iterdir()):
                     yield from visit(child)
             elif t == "file":
                 license_file = group == "caelestia" and p.name.split(".")[0].upper() in {"LICENSE", "LICENCE", "COPYING", "NOTICE"}
-                if not license_file and p.suffix.lower().lstrip(".") not in EXT and p.name not in SPECIAL:
+                eco_helper = group == "caelestia" and p == base / ECO_HELPER
+                if not (eco_helper or license_file) and p.suffix.lower().lstrip(".") not in EXT and p.name not in SPECIAL:
                     omit(p, "formato fuera de selección")
                     return
                 if p.stat().st_nlink != 1:
@@ -168,6 +174,9 @@ def scan(group, start, skipped):
                 if group != "sistema":
                     txt = txt.replace(str(HOME) + "/", HOME_MARK + "/")
                 mode = stat.S_IMODE(p.stat().st_mode) & 0o777
+                if eco_helper and (not data.startswith(b"#!") or not mode & stat.S_IXUSR):
+                    omit(p, "eco-mode debe ser un script ejecutable por el usuario")
+                    return
                 yield rel, txt.encode(), mode
             elif t != "missing":
                 omit(p, "archivo especial")
@@ -263,6 +272,8 @@ Kaelestia es una configuración personal basada en Caelestia. Conserva las licen
 
 ## Pendiente
 
+- El componente Caelestia incluye el ejecutable de Eco y permite incorporarlo a una captura anterior con `completar-eco`.
+
 ## v0.1.0
 
 - Captura por componentes de los ajustes de CachyOS, con selección opcional de paquetes y archivos administrativos.
@@ -295,6 +306,18 @@ if test -d /etc/xdg/quickshell/caelestia; and not test -e "$HOME/.config/quicksh
     mkdir -p "$HOME/.config/quickshell"
     and cp -a -- /etc/xdg/quickshell/caelestia "$HOME/.config/quickshell/caelestia"
 end
+~~~
+
+## Modo Eco
+
+Si el modo Eco está instalado, el componente `caelestia` también recoge el script ejecutable `~/.local/bin/eco-mode`. Una reparación con `--solo caelestia` restaura el servicio QML y el ejecutable. Las herramientas de energía, brillo y monitor que use tu equipo deben estar instaladas.
+
+Para completar una captura anterior, ejecuta la versión actual de la herramienta desde otra carpeta. Indica la ruta de tu captura. Se conservan los ajustes ya guardados y se añaden los archivos de Eco que falten. El comando también actualiza la herramienta y las guías reconocidas de esa captura. Revisa los cambios preparados antes de publicarlos.
+
+~~~fish
+set kit (mktemp -d)
+and gh repo clone TheDeths/kaelestia "$kit"
+and python3 "$kit/kaelestia.py" completar-eco --repo "$captura"
 ~~~
 
 ## Aplicar ajustes
@@ -451,6 +474,9 @@ def prepare(args):
         print(f"{len(skipped)} omisiones. Informe privado: {report}")
     if not any(e["ruta"].startswith(".config/quickshell/caelestia/") and e["ruta"].endswith(".qml") for e in files):
         print("Atención: la captura no contiene los módulos QML de Caelestia. Comprueba su ruta antes de publicar.")
+    caelestia_paths = {e["ruta"] for e in files if e["grupo"] == "caelestia"}
+    if ECO_SERVICE in caelestia_paths and ECO_HELPER not in caelestia_paths:
+        print("Eco.qml está en la captura y falta ~/.local/bin/eco-mode. Revisa el origen y las omisiones.")
     print("Revisa los cambios con git diff --cached antes de publicar.")
 
 def stamp():
@@ -632,7 +658,14 @@ def document(repo):
     if git_text(repo, "rev-parse", "--show-toplevel") != str(repo):
         fail("Se necesita la raíz del repositorio de la captura.")
     updates = {}
-    legacy = {"kaelestia.py": "9e271e7568ed92c3b7f7abe4324d927fd08bd244bb5673de5592517ae391273f", "README.md": "57a1acfcf261db293c88b14b229e5d2520fa0d1440cecc86474188339de4b500"}
+    stage = []
+    legacy = {
+        "kaelestia.py": {"9e271e7568ed92c3b7f7abe4324d927fd08bd244bb5673de5592517ae391273f",
+                         "e0a00263987df8169e9b9cc7817b81e60f9db49e8e6291aaaa7cc5572724728a"},
+        "README.md": {"57a1acfcf261db293c88b14b229e5d2520fa0d1440cecc86474188339de4b500"},
+        "CHANGELOG.md": {"ab86e8ff5455ba88c07a323dc47ae9241554a716370debecc47058b1f6017332"},
+        "docs/INSTALACION.md": {"3a4df74f6a4baadae0f8b8db1aee824c5d210a026e88747187b183b9356b5e39"},
+    }
     files = {name: contents.encode("utf-8") for name, contents in DOCUMENTS.items()}
     files["kaelestia.py"] = SOURCE.read_bytes()
     for name, data in files.items():
@@ -642,20 +675,71 @@ def document(repo):
         if t == "file":
             old = path.read_bytes()
             if old == data:
+                stage.append(name)
                 continue
-            if digest(old) != legacy.get(name):
+            if digest(old) not in legacy.get(name, ()):
                 if name == "kaelestia.py":
                     fail("kaelestia.py contiene cambios locales. Compáralo con la nueva herramienta.")
                 print("Se conserva tu documentación: " + name)
                 continue
         elif t != "missing":
             fail("Ruta especial en el repositorio: " + name)
+        stage.append(name)
         updates[name] = data
     for name, data in updates.items():
         atomic(repo / name, data, 0o644)
-    if updates:
-        git_run(repo, "add", "--", *updates)
+    if stage:
+        git_run(repo, "add", "--", *stage)
     print("Guías y herramienta revisadas. Comprueba git diff --cached.")
+
+def complete_eco(repo):
+    repo = repo.resolve()
+    manifest_file = repo / "kaelestia.json"
+    if kind(manifest_file) != "file":
+        fail("Se necesita el manifiesto regular de una captura existente.")
+    entries = manifest(repo)
+    known = {e["ruta"]: e for e in entries if e["grupo"] == "caelestia"}
+    additions = []
+    paths = []
+    for rel in (ECO_SERVICE, ECO_HELPER):
+        name = key_for("caelestia", rel)
+        path = repo / name
+        clean_parts(repo, path)
+        target = kind(path)
+        if rel in known:
+            if target != "file":
+                fail("El manifiesto ya contiene este archivo, pero falta en la captura: " + name)
+            if rel == ECO_HELPER and not known[rel]["modo"] & stat.S_IXUSR:
+                fail("El modo registrado para eco-mode no permite ejecutarlo.")
+            # Si el proceso se interrumpió después de guardar el manifiesto,
+            # puede quedar el archivo nuevo sin añadir al índice.
+            if not git_text(repo, "ls-files", "--", name):
+                paths.append(name)
+            continue
+        if target not in {"file", "missing"}:
+            fail("Ruta especial en la captura: " + name)
+        skipped = []
+        rows = list(scan("caelestia", rel, skipped)) if kind(HOME / rel) != "dir" else []
+        if len(rows) != 1 or rows[0][0] != rel:
+            reason = skipped[0][0] if skipped else "ausente o no es un archivo regular"
+            fail(f"No se pudo incorporar {rel} ({reason}).")
+        _, data, mode = rows[0]
+        if target == "file" and path.read_bytes() != data:
+            fail("La copia local contiene otra versión. Revisa " + name)
+        paths.append(name)
+        additions.append((rel, data, mode))
+
+    # Primero validamos ambos archivos. Una interrupción antes de escribir el
+    # manifiesto deja copias que se pueden reconocer por su contenido al reintentar.
+    document(repo)
+    if additions:
+        obj = json.loads(manifest_file.read_bytes())
+        for rel, data, mode in additions:
+            atomic(repo / key_for("caelestia", rel), data, 0o755 if mode & 0o111 else 0o644)
+            obj["archivos"].append({"grupo": "caelestia", "ruta": rel, "modo": mode})
+        save_json(manifest_file, obj)
+    git_run(repo, "add", "--", "kaelestia.json", *paths)
+    print(f"Eco incluido. {len(entries) + len(additions)} archivos de configuración en {repo}.")
 
 TARGET = "TheDeths/kaelestia"
 API = "repos/" + TARGET
@@ -845,7 +929,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="accion", required=True)
     commands.add_parser("inventario", help="muestra nombres de componentes y distribución")
-    for action in ["preparar", "instalar", "recuperar", "paquetes", "publicar", "documentar", "release"]:
+    for action in ["preparar", "instalar", "recuperar", "paquetes", "publicar", "documentar", "completar-eco", "release"]:
         p = commands.add_parser(action)
         default = SOURCE.parent if action == "release" and (SOURCE.parent / "CHANGELOG.md").is_file() else DEFAULT_REPO
         p.add_argument("--repo", type=Path, default=default)
@@ -871,6 +955,11 @@ def main():
         return
     if args.accion == "documentar":
         document(args.repo)
+        return
+    if args.accion == "completar-eco":
+        if os.geteuid() == 0:
+            fail("Ejecuta completar-eco con tu usuario habitual, sin sudo.")
+        complete_eco(args.repo)
         return
     if args.accion == "release":
         release(args.repo, args.etiqueta)

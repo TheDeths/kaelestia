@@ -25,6 +25,18 @@ if test -d /etc/xdg/quickshell/caelestia; and not test -e "$HOME/.config/quicksh
 end
 ~~~
 
+## Modo Eco
+
+Si el modo Eco está instalado, el componente `caelestia` también recoge el script ejecutable `~/.local/bin/eco-mode`. Una reparación con `--solo caelestia` restaura el servicio QML y el ejecutable. Las herramientas de energía, brillo y monitor que use tu equipo deben estar instaladas.
+
+Para completar una captura anterior, ejecuta la versión actual de la herramienta desde otra carpeta. Indica la ruta de tu captura. Se conservan los ajustes ya guardados y se añaden los archivos de Eco que falten. El comando también actualiza la herramienta y las guías reconocidas de esa captura. Revisa los cambios preparados antes de publicarlos.
+
+~~~fish
+set kit (mktemp -d)
+and gh repo clone TheDeths/kaelestia "$kit"
+and python3 "$kit/kaelestia.py" completar-eco --repo "$captura"
+~~~
+
 ## Aplicar ajustes
 
 ~~~fish

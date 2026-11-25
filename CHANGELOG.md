@@ -2,6 +2,8 @@
 
 ## Pendiente
 
+- El componente Caelestia incluye el ejecutable de Eco y permite incorporarlo a una captura anterior con `completar-eco`.
+
 ## v0.1.0
 
 - Captura por componentes de los ajustes de CachyOS, con selección opcional de paquetes y archivos administrativos.
