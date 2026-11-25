@@ -1,0 +1,18 @@
+#!/bin/bash
+# panic-soft: reinicio suave del escritorio SIN cerrar la sesion (panic-kit.py).
+# Util cuando Hyprland sigue vivo pero algo (grabacion, pantalla compartida, audio, shell) se atasco.
+notify-send -t 2500 "Panic" "Reiniciando grabadores, portales, audio y shell..." 2>/dev/null
+
+# 1) Grabadores de pantalla (edita esta lista si usas otros).
+for p in gpu-screen-recorder wf-recorder wl-screenrec; do
+    pkill -x "$p" 2>/dev/null
+done
+
+# 2) Portales de pantalla compartida y audio (solo si ya estaban en marcha).
+systemctl --user try-restart xdg-desktop-portal-hyprland.service xdg-desktop-portal.service 2>/dev/null
+systemctl --user try-restart pipewire.service pipewire-pulse.service wireplumber.service 2>/dev/null
+
+# 3) Shell de Caelestia.
+caelestia shell -k 2>/dev/null
+sleep 0.7
+caelestia shell -d 2>/dev/null

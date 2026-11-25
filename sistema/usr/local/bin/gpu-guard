@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""gpu-guard - vigila el kernel; si la GPU AMD muere guarda evidencia y reinicia (ver protect-kit.py)."""
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+CONF = os.environ.get("GPU_GUARD_CONF", "/etc/gpu-guard.conf")
+OUT = os.environ.get("GPU_GUARD_DIR", "/var/log/gpu-guard")
+DRY = os.environ.get("GPU_GUARD_DRY") == "1"
+STATE = os.path.join(OUT, "reboots.json")
+
+DEAD = re.compile(r"amdgpu.*GPU Recovery Failed")
+HANG = re.compile(r"amdgpu.*ring \S+ timeout")
+DEFAULTS = {"REBOOT": "1", "GRACE": "20", "MAX_REBOOTS": "2", "WINDOW_MIN": "15"}
+
+
+def log(msg):
+    print("gpu-guard: " + msg, flush=True)
+
+
+def conf():
+    c = dict(DEFAULTS)
+    try:
+        for line in open(CONF, encoding="utf-8"):
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                c[k.strip()] = v.strip()
+    except OSError:
+        pass
+    return c
+
+
+def stamp():
+    return datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+
+
+def run(cmd, timeout=20):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return (p.stdout + p.stderr).strip()
+    except Exception as e:  # herramienta ausente, tiempo agotado...
+        return "(no disponible: %s)" % e
+
+
+def save_evidence(kind, trigger):
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "%s-%s.txt" % (kind, stamp()))
+    n = 1
+    while os.path.exists(path):  # dos eventos en el mismo segundo: no pisar la evidencia
+        n += 1
+        path = os.path.join(OUT, "%s-%s-%d.txt" % (kind, stamp(), n))
+    parts = [
+        ("disparador", trigger.strip()),
+        ("kernel", run(["uname", "-r"])),
+        ("uptime", run(["uptime"])),
+        ("kernel: ultimos 5 min", run(["journalctl", "-k", "--since", "-5 min", "--no-pager"])),
+        ("errores: ultimos 5 min", run(["journalctl", "-p", "err", "--since", "-5 min", "--no-pager"])),
+        ("volcados recientes", run(["coredumpctl", "list", "--since", "-15 min", "--no-pager"])),
+        ("procesos (CPU)", run(["sh", "-c", "ps -eo pid,pcpu,pmem,comm --sort=-pcpu | head -15"])),
+    ]
+    with open(path, "w", encoding="utf-8") as f:
+        for title, body in parts:
+            f.write("=== %s ===\n%s\n\n" % (title, body))
+    log("evidencia guardada en " + path)
+    return path
+
+
+def reboots():
+    try:
+        return [float(x) for x in json.load(open(STATE, encoding="utf-8"))]
+    except (OSError, ValueError):
+        return []
+
+
+def note_reboot():
+    os.makedirs(OUT, exist_ok=True)
+    keep = [t for t in reboots() if time.time() - t < 86400] + [time.time()]
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(keep, f)
+
+
+def may_reboot(c):
+    window = float(c["WINDOW_MIN"]) * 60
+    recent = [t for t in reboots() if time.time() - t < window]
+    return len(recent) < int(c["MAX_REBOOTS"])
+
+
+def do_reboot():
+    if DRY:
+        log("WOULD REBOOT (modo prueba, no se reinicia)")
+        return
+    run(["sync"])
+    run(["systemctl", "reboot"], timeout=30)
+    time.sleep(60)
+    log("systemctl reboot no respondio; reinicio forzado")
+    run(["systemctl", "reboot", "--force"], timeout=30)
+    time.sleep(30)
+    for key in ("s", "b"):  # sysrq: sync y reinicio inmediato
+        try:
+            with open("/proc/sysrq-trigger", "w") as f:
+                f.write(key)
+        except OSError:
+            pass
+        time.sleep(2)
+
+
+def handle_dead(line):
+    c = conf()
+    save_evidence("dead", line)
+    if c["REBOOT"] != "1":
+        log("la GPU murio; reinicio automatico desactivado (REBOOT=0)")
+        return
+    if not may_reboot(c):
+        log("la GPU murio pero ya hubo %s reinicios en %s min; no se reinicia (corta bucles)" % (c["MAX_REBOOTS"], c["WINDOW_MIN"]))
+        return
+    log("la GPU murio; reinicio en %s s" % c["GRACE"])
+    time.sleep(0 if DRY else float(c["GRACE"]))
+    note_reboot()
+    do_reboot()
+
+
+def feed(lines):
+    last_hang = 0.0
+    for line in lines:
+        if DEAD.search(line):
+            handle_dead(line)
+        elif HANG.search(line) and time.time() - last_hang > 60:
+            last_hang = time.time()
+            save_evidence("hang", line)
+
+
+def watch():
+    while True:
+        p = subprocess.Popen(["journalctl", "-k", "-f", "-n", "0", "-o", "short-iso"], stdout=subprocess.PIPE, text=True)
+        feed(p.stdout)
+        time.sleep(5)  # journalctl termino: reintentar
+
+
+def boot():
+    text = run(["journalctl", "-k", "-b", "-1", "--no-pager"], timeout=60)
+    dead = [x for x in text.splitlines() if DEAD.search(x)]
+    hang = [x for x in text.splitlines() if HANG.search(x)]
+    if not dead and not hang:
+        log("arranque anterior sin incidentes de GPU")
+        return
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "boot-summary-%s.txt" % stamp())
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("Arranque anterior: %d atascos (ring timeout), %d muertes de GPU (Recovery Failed)\n\n" % (len(hang), len(dead)))
+        f.write("=== primeras lineas de incidentes ===\n" + "\n".join((hang + dead)[:12]) + "\n\n")
+        f.write("=== volcados ultimas 24 h ===\n" + run(["coredumpctl", "list", "--since", "-1 day", "--no-pager"]) + "\n")
+    log("resumen guardado en " + path)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "watch":
+        watch()
+    elif cmd == "boot":
+        boot()
+    elif cmd == "selftest":
+        feed(sys.stdin)
+    else:
+        sys.exit("uso: gpu-guard watch | boot | selftest (lee lineas de stdin)")

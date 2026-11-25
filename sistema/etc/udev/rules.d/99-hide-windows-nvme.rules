@@ -1,0 +1,1 @@
+SUBSYSTEM=="block", KERNEL=="nvme0n1*", ENV{UDISKS_IGNORE}="1"

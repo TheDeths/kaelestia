@@ -1,0 +1,11 @@
+[Unit]
+Description=Vigila la GPU AMD (gpu-guard)
+After=systemd-journald.service
+
+[Service]
+ExecStart=/usr/local/bin/gpu-guard watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

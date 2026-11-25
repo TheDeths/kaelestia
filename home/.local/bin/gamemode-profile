@@ -1,0 +1,23 @@
+#!/bin/bash
+# gamemode-profile on|off: perfil de energia durante Game mode.
+state="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/gamemode-prev-profile"
+command -v powerprofilesctl >/dev/null 2>&1 || exit 0
+mkdir -p "$(dirname "$state")"
+case "$1" in
+    on)
+        cur=$(powerprofilesctl get 2>/dev/null)
+        [ -n "$cur" ] || exit 0
+        [ -f "$state" ] || printf "%s\n" "$cur" > "$state"
+        powerprofilesctl set performance
+        ;;
+    off)
+        [ -f "$state" ] || exit 0
+        prev=$(cat "$state")
+        rm -f "$state"
+        [ -n "$prev" ] && powerprofilesctl set "$prev"
+        ;;
+    *)
+        echo "uso: gamemode-profile on|off" >&2
+        exit 1
+        ;;
+esac

@@ -1,0 +1,10 @@
+[Unit]
+Description=Resumen de incidentes de GPU del arranque anterior (gpu-guard)
+After=systemd-journald.service local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/gpu-guard boot
+
+[Install]
+WantedBy=multi-user.target

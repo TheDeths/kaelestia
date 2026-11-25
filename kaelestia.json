@@ -1,0 +1,1505 @@
+{
+  "formato": 1,
+  "archivos": [
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/LICENSE",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/assets/shaders/fade.frag",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/assets/shaders/opacitymask.frag",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/assets/wrap_term_launch.sh",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/AnchorAnim.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/Anim.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/CAnim.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/ConnectionHeader.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/ConnectionInfoSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/DashboardState.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/DrawerVisibilities.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/Logo.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/MaterialIcon.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/PropertyRow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/SectionContainer.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/SectionHeader.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/StateLayer.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/StyledClippingRect.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/StyledRect.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/StyledText.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/containers/StyledFlickable.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/containers/StyledListView.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/containers/StyledWindow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/CircularIndicator.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/CircularProgress.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/CollapsibleSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/CustomMouseArea.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/CustomSpinBox.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/FilledSlider.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/IconButton.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/IconTextButton.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/Menu.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/MenuItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/SpinBoxRow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/SplitButton.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/SplitButtonRow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/StyledInputField.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/StyledRadioButton.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/StyledScrollBar.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/StyledSlider.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/StyledSwitch.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/StyledTextField.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/SwitchRow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/TextButton.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/ToggleButton.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/ToggleRow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/controls/Tooltip.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/effects/ColouredIcon.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/effects/Colouriser.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/effects/Elevation.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/effects/InnerBorder.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/effects/OpacityMask.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/filedialog/CurrentItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/filedialog/DialogButtons.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/filedialog/FileDialog.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/filedialog/FolderContents.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/filedialog/HeaderBar.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/filedialog/Sidebar.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/filedialog/Sizes.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/images/CachingIconImage.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/images/CachingImage.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/misc/CustomShortcut.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/misc/Ref.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/components/widgets/ExtraIndicator.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/BatteryMonitor.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/IdleMonitors.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/Shortcuts.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/areapicker/AreaPicker.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/areapicker/Picker.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/background/Background.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/background/DesktopClock.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/background/Visualiser.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/background/Wallpaper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/Bar.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/BarWrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/ActiveWindow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/Clock.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/OsIcon.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/Power.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/StatusIcons.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/Tray.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/TrayItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/workspaces/ActiveIndicator.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/workspaces/OccupiedBg.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/workspaces/SpecialWorkspaces.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/workspaces/Workspace.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/components/workspaces/Workspaces.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/ActiveWindow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/Audio.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/Battery.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/Bluetooth.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/ClipWrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/LockStatus.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/PopoutState.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/TrayMenu.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/bar/popouts/kblayout/KbLayout.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/ControlCenter.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/NavRail.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/PaneRegistry.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/Panes.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/Session.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/WindowFactory.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/WindowTitle.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/AppearancePane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/AnimationsSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/BackgroundSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/BorderSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/ColorSchemeSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/ColorVariantSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/FontsSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/ScalesSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/ThemeModeSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/TransparencySection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/appearance/sections/WallpaperTweaksSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/audio/AudioPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/bluetooth/BtPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/bluetooth/Details.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/bluetooth/DeviceList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/bluetooth/Settings.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/ConnectedButtonGroup.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/DeviceDetails.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/DeviceList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/PaneTransition.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/ReadonlySlider.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/SettingsHeader.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/SliderInput.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/SplitPaneLayout.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/SplitPaneWithDetails.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/components/WallpaperGrid.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/dashboard/DashboardPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/dashboard/GeneralSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/dashboard/PerformanceSection.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/launcher/LauncherPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/launcher/Settings.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/EthernetDetails.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/EthernetList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/EthernetPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/EthernetSettings.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/NetworkSettings.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/NetworkingPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/VpnDetails.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/VpnList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/VpnSettings.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/WirelessDetails.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/WirelessList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/WirelessPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/network/WirelessSettings.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/notifications/NotificationsPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/controlcenter/taskbar/TaskbarPane.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/Dash.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/LyricMenu.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/LyricsView.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/Media.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/MediaWrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/Performance.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/Tabs.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/WeatherTab.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/Wrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/dash/Calendar.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/dash/DateTime.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/dash/Media.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/dash/Resources.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/dash/SmallWeather.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/dashboard/dash/User.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/drawers/ContentWindow.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/drawers/Drawers.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/drawers/Exclusions.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/drawers/Interactions.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/drawers/Panels.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/drawers/Regions.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/AppList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/ContentList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/WallpaperList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/Wrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/items/ActionItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/items/AppItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/items/CalcItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/items/SchemeItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/items/VariantItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/items/WallpaperItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/services/Actions.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/services/Apps.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/services/M3Variants.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/launcher/services/Schemes.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/Fetch.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/InputField.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/Lock.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/LockSurface.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/Media.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/NotifDock.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/NotifGroup.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/Resources.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/lock/WeatherInfo.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/notifications/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/notifications/Notification.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/notifications/Wrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/osd/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/osd/Wrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/session/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/session/Wrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/Notif.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/NotifActionList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/NotifDock.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/NotifDockList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/NotifGroup.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/NotifGroupList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/Props.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/sidebar/Wrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/Background.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/Content.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/RecordingDeleteModal.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/Wrapper.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/cards/IdleInhibit.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/cards/Record.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/cards/RecordingList.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/cards/Toggles.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/toasts/ToastItem.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/utilities/toasts/Toasts.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/windowinfo/Buttons.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/windowinfo/Details.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/windowinfo/Preview.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/modules/windowinfo/WindowInfo.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Audio.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Brightness.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Colours.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Eco.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/FocusLock.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/GameMode.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Hypr.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/IdleInhibitor.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Island.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/LyricsService.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/NetworkUsage.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/NotifData.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Notifs.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Players.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Recorder.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Screens.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/SystemUsage.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Time.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/VPN.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Visibilities.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/WallpaperTweaks.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Wallpapers.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/services/Weather.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/shell.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/Icons.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/Images.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/Paths.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/Searcher.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/Strings.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/SysInfo.qml",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/scripts/fuzzysort.js",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/scripts/fzf.js",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/quickshell/caelestia/utils/scripts/lrcparser.js",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/caelestia/cli.json",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/caelestia/monitors/FALLBACK/shell.json",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/caelestia/monitors/HDMI-A-1/shell.json",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/caelestia/monitors/shell.json",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".config/caelestia/shell.json",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/custom/colors.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/custom/keybinds.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/custom/updates.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/custom/windowrules.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/custom/workspaces.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/hypridle.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/hyprland.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/hyprland.lua",
+      "modo": 420
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".config/hypr/scheme/current.conf",
+      "modo": 384
+    },
+    {
+      "grupo": "terminal",
+      "ruta": ".config/kitty/kitty.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "escritorio",
+      "ruta": ".config/fuzzel/fuzzel.ini",
+      "modo": 384
+    },
+    {
+      "grupo": "escritorio",
+      "ruta": ".config/gtk-3.0/settings.ini",
+      "modo": 420
+    },
+    {
+      "grupo": "escritorio",
+      "ruta": ".config/gtk-4.0/settings.ini",
+      "modo": 420
+    },
+    {
+      "grupo": "escritorio",
+      "ruta": ".config/Kvantum/kvantum.kvconfig",
+      "modo": 420
+    },
+    {
+      "grupo": "audio",
+      "ruta": ".config/pipewire/pipewire.conf.d/99-dualsense-audio.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "audio",
+      "ruta": ".config/wireplumber/wireplumber.conf.d/51-dualsense-ucm.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/sysctl.d/99-sysrq.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/modprobe.d/99-amdgpu-overdrive.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/modules-load.d/i2c.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/udev/rules.d/99-hide-windows-nvme.rules",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/systemd/journald.conf.d/50-gpu-guard.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/gpu-guard.conf",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/systemd/system/gpu-guard.service",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "etc/systemd/system/gpu-guard-boot.service",
+      "modo": 420
+    },
+    {
+      "grupo": "sistema",
+      "ruta": "usr/local/bin/gpu-guard",
+      "modo": 493
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".local/bin/eco-mode",
+      "modo": 493
+    },
+    {
+      "grupo": "fish",
+      "ruta": ".local/share/caelestia/fish/config.fish",
+      "modo": 420
+    },
+    {
+      "grupo": "fish",
+      "ruta": ".local/share/caelestia/fish/functions/blur.fish",
+      "modo": 420
+    },
+    {
+      "grupo": "fish",
+      "ruta": ".local/share/caelestia/fish/functions/fish_greeting.fish",
+      "modo": 420
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".local/bin/gamemode-profile",
+      "modo": 493
+    },
+    {
+      "grupo": "caelestia",
+      "ruta": ".local/bin/caelestia-video-thumb",
+      "modo": 493
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".local/bin/hypr-dpms",
+      "modo": 493
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".local/bin/panic-soft",
+      "modo": 493
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".local/bin/toggle_focus.sh",
+      "modo": 493
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".local/bin/noctalia/screenshot",
+      "modo": 493
+    },
+    {
+      "grupo": "hyprland",
+      "ruta": ".local/bin/noctalia/color-picker",
+      "modo": 493
+    }
+  ]
+}

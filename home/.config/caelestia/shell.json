@@ -1,0 +1,119 @@
+{
+    "appearance": {
+        "anim": {
+            "durations": {
+                "scale": 1.416984375
+            }
+        },
+        "font": {
+            "family": {
+                "material": "Material Symbols Outlined",
+                "mono": "Adwaita Sans",
+                "sans": "Adwaita Sans"
+            },
+            "size": {
+                "scale": 0.9981443584070797
+            }
+        },
+        "padding": {
+            "scale": 0.5
+        },
+        "rounding": {
+            "scale": 1.0227813882743362
+        },
+        "spacing": {
+            "scale": 0.45558662887168133
+        },
+        "transparency": {
+            "base": 0.011194196428571425,
+            "enabled": true,
+            "layers": 0.005292968749999999
+        }
+    },
+    "background": {
+        "desktopClock": {
+            "background": {
+                "enabled": true,
+                "opacity": 0.5033605238970589
+            },
+            "enabled": false,
+            "invertColors": false,
+            "position": "top-right",
+            "shadow": {
+                "blur": 0.5049761603860294,
+                "enabled": true,
+                "opacity": 0.5
+            }
+        },
+        "enabled": true,
+        "visualiser": {
+            "autoHide": true,
+            "enabled": true,
+            "rounding": 1,
+            "spacing": 0.7880580357142857
+        },
+        "wallpaperEnabled": true
+    },
+    "bar": {
+        "activeWindow": {
+            "compact": true,
+            "inverted": false
+        },
+        "clock": {
+            "background": false,
+            "showDate": true
+        },
+        "dragThreshold": 10,
+        "persistent": false,
+        "scrollActions": {
+            "workspaces": true
+        },
+        "showOnHover": true,
+        "status": {
+            "showAudio": true,
+            "showBattery": false,
+            "showBluetooth": false,
+            "showKbLayout": false,
+            "showLockStatus": false,
+            "showMicrophone": false,
+            "showNetwork": true,
+            "showWifi": false
+        },
+        "tray": {
+            "background": false,
+            "compact": false,
+            "recolour": true
+        },
+        "workspaces": {
+            "maxWindowIcons": 20,
+            "occupiedBg": false
+        }
+    },
+    "border": {
+        "rounding": 18,
+        "thickness": 0
+    },
+    "dashboard": {
+        "dragThreshold": 10,
+        "mediaUpdateInterval": 100,
+        "showDashboard": true
+    },
+    "launcher": {
+        "showOnHover": true,
+        "useFuzzy": {
+            "actions": true,
+            "apps": true,
+            "schemes": true,
+            "variants": true,
+            "wallpapers": true
+        },
+        "vimKeybinds": true
+    },
+    "notifs": {
+        "openExpanded": true
+    },
+    "services": {
+        "lyricsBackend": "Auto",
+        "showLyrics": true
+    }
+}

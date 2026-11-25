@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# hypr-dpms on|off - apaga/enciende la pantalla.
+# Si existe ~/.config/hypr/hyprland.lua usa la sintaxis Lua; si no, la antigua.
+case "$1" in
+    on)  act=enable;  old=on ;;
+    off) act=disable; old=off ;;
+    *) echo "uso: hypr-dpms on|off" >&2; exit 1 ;;
+esac
+if [ -e "$HOME/.config/hypr/hyprland.lua" ]; then
+    exec hyprctl dispatch "hl.dsp.dpms({ action = \"$act\" })"
+else
+    exec hyprctl dispatch dpms "$old"
+fi

@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""eco-mode on|off|status|reapply - modo reposo/ahorro SIN sudo (instalado por eco-kit.py)."""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+HOME = os.path.expanduser("~")
+STATE = os.environ.get(
+    "ECO_STATE",
+    os.path.join(os.environ.get("XDG_STATE_HOME", os.path.join(HOME, ".local/state")), "caelestia", "eco.json"),
+)
+DIM = int(os.environ.get("ECO_DIM", "30"))  # brillo objetivo del monitor, en %
+HZ = int(os.environ.get("ECO_HZ", "60"))  # frecuencia objetivo
+GAMMA = int(os.environ.get("ECO_GAMMA", "60"))  # plan B: gamma de hyprsunset, en %
+DIM_METHOD = os.environ.get("ECO_DIM_METHOD", "auto")  # auto | ddc | gamma | none
+
+
+def run(cmd, timeout=25):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, (p.stdout + p.stderr).strip()
+    except Exception as e:  # herramienta ausente, tiempo agotado...
+        return 127, str(e)
+
+
+def say(msg):
+    print(msg, flush=True)
+
+
+def load():
+    try:
+        with open(STATE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save(st):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE, "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=2)
+
+
+# ---------- perfil de energia ----------
+def profile_on(st):
+    rc, out = run(["powerprofilesctl", "get"])
+    if rc != 0:
+        return say("perfil de energia: omitido (%s)" % out[:60])
+    prev = out.strip()
+    if prev == "power-saver":
+        return say("perfil de energia: ya era power-saver")
+    rc, out = run(["powerprofilesctl", "set", "power-saver"])
+    if rc == 0:
+        st["profile"] = prev
+        say("perfil de energia: power-saver (antes: %s)" % prev)
+    else:
+        say("perfil de energia: omitido (%s)" % out[:60])
+
+
+def profile_off(st):
+    prev = st.get("profile")
+    if prev:
+        rc, out = run(["powerprofilesctl", "set", prev])
+        say("perfil de energia: %s" % (prev if rc == 0 else "no se pudo restaurar (%s)" % out[:60]))
+
+
+# ---------- frecuencia de la pantalla ----------
+def apply_mode(name, w, h, rate_txt, x, y, scale):
+    lua = 'hl.monitor({ output = "%s", mode = "%dx%d@%s", position = "%dx%d", scale = %g })' % (name, w, h, rate_txt, x, y, scale)
+    rc, out = run(["hyprctl", "eval", lua])
+    return rc == 0 and "ok" in out.lower(), out
+
+
+def monitors():
+    rc, out = run(["hyprctl", "monitors", "-j"])
+    if rc != 0:
+        return []
+    try:
+        return json.loads(out)
+    except ValueError:
+        return []
+
+
+def refresh_on(st):
+    saved = []
+    for m in monitors():
+        rate = float(m.get("refreshRate", 0))
+        w, h = int(m["width"]), int(m["height"])
+        if rate <= HZ + 1:
+            say("frecuencia %s: ya esta a %.0f Hz" % (m["name"], rate))
+            continue
+        modes = m.get("availableModes", [])
+        if not any(re.match(r"%dx%d@%d(\.\d+)?Hz" % (w, h, HZ), s) for s in modes):
+            say("frecuencia %s: sin modo de %d Hz a %dx%d, omitido" % (m["name"], HZ, w, h))
+            continue
+        ok, out = apply_mode(m["name"], w, h, str(HZ), int(m.get("x", 0)), int(m.get("y", 0)), float(m.get("scale", 1)))
+        if ok:
+            saved.append({"name": m["name"], "w": w, "h": h, "rate": rate, "x": int(m.get("x", 0)), "y": int(m.get("y", 0)), "scale": float(m.get("scale", 1))})
+            say("frecuencia %s: %d Hz (antes %.0f Hz)" % (m["name"], HZ, rate))
+        else:
+            say("frecuencia %s: omitido (%s)" % (m["name"], out[:60]))
+    if saved:
+        st["refresh"] = saved
+
+
+def refresh_off(st):
+    failed = False
+    for o in st.get("refresh", []):
+        ok, out = apply_mode(o["name"], o["w"], o["h"], "%.2f" % o["rate"], o["x"], o["y"], o["scale"])
+        say("frecuencia %s: %.0f Hz %s" % (o["name"], o["rate"], "restaurada" if ok else "NO restaurada"))
+        failed = failed or not ok
+    if failed:
+        run(["hyprctl", "reload"])
+        say("frecuencia: se pidio recargar la configuracion de Hyprland")
+
+
+def refresh_reapply(st):
+    for o in st.get("refresh", []):
+        apply_mode(o["name"], o["w"], o["h"], str(HZ), o["x"], o["y"], o["scale"])
+        say("frecuencia %s: %d Hz reaplicada" % (o["name"], HZ))
+
+
+# ---------- brillo ----------
+def dim_ddc():
+    rc, out = run(["ddcutil", "getvcp", "10", "--brief"], timeout=30)
+    m = re.search(r"VCP\s+10\s+C\s+(\d+)\s+(\d+)", out) if rc == 0 else None
+    if not m:
+        return None
+    cur, mx = int(m.group(1)), int(m.group(2))
+    target = max(1, round(mx * DIM / 100))
+    if cur <= target:
+        return {"method": "ddc", "prev": None, "note": "ya estaba a %d (<= %d)" % (cur, target)}
+    rc, out = run(["ddcutil", "setvcp", "10", str(target)], timeout=30)
+    if rc != 0:
+        return None
+    return {"method": "ddc", "prev": cur, "note": "%d -> %d (de %d)" % (cur, target, mx)}
+
+
+def dim_gamma():
+    rc, out = run(["hyprctl", "hyprsunset", "gamma", str(GAMMA)])
+    if rc == 0 and not re.search(r"error|fail|couldn|unknown|not ", out, re.I):
+        return {"method": "gamma", "note": "gamma %d%% (solo baja la imagen; no ahorra energia del panel)" % GAMMA}
+    return None
+
+
+def dim_on(st):
+    if DIM_METHOD == "none":
+        return say("brillo: omitido (ECO_DIM_METHOD=none)")
+    res = None
+    if DIM_METHOD in ("auto", "ddc"):
+        res = dim_ddc()
+    if res is None and DIM_METHOD in ("auto", "gamma"):
+        res = dim_gamma()
+    if res is None:
+        return say("brillo: omitido (sin acceso DDC/CI ni hyprsunset; ver instrucciones de ddcutil)")
+    st["dim"] = res
+    say("brillo: %s - %s" % (res["method"], res["note"]))
+
+
+def dim_off(st):
+    d = st.get("dim")
+    if not d:
+        return
+    if d["method"] == "ddc" and d.get("prev") is not None:
+        rc, out = run(["ddcutil", "setvcp", "10", str(d["prev"])], timeout=30)
+        say("brillo: %s" % ("restaurado a %s" % d["prev"] if rc == 0 else "NO restaurado (%s)" % out[:60]))
+    elif d["method"] == "gamma":
+        run(["hyprctl", "hyprsunset", "reset", "gamma"])
+        say("brillo: gamma restablecido")
+
+
+# ---------- comandos ----------
+def cmd_on():
+    st = load()
+    if st.get("active"):
+        return say("el modo reposo ya estaba activo (usa: eco-mode off)")
+    st = {"active": True, "since": time.strftime("%Y-%m-%d %H:%M:%S")}
+    profile_on(st)
+    refresh_on(st)
+    dim_on(st)
+    save(st)
+    say("modo reposo ACTIVADO")
+
+
+def cmd_off():
+    st = load()
+    if not st.get("active"):
+        return say("el modo reposo no estaba activo")
+    dim_off(st)
+    refresh_off(st)
+    profile_off(st)
+    try:
+        os.remove(STATE)
+    except OSError:
+        pass
+    say("modo reposo DESACTIVADO")
+
+
+def cmd_status():
+    st = load()
+    if not st.get("active"):
+        return say("inactivo")
+    say("ACTIVO desde %s" % st.get("since", "?"))
+    for k in ("profile", "refresh", "dim"):
+        if k in st:
+            say("  %s: %s" % (k, json.dumps(st[k], ensure_ascii=False)))
+
+
+def cmd_reapply():
+    st = load()
+    if st.get("active"):
+        refresh_reapply(st)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    {"on": cmd_on, "off": cmd_off, "status": cmd_status, "reapply": cmd_reapply}.get(
+        cmd, lambda: sys.exit("uso: eco-mode on | off | status | reapply")
+    )()

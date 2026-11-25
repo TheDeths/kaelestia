@@ -1,0 +1,11 @@
+ani-cli-mx
+archlinux-artwork
+caelestia-meta
+elyprismlauncher-bin
+gparted-git
+lavat
+peaclock
+pipes.sh
+quickshell-git
+spotify
+xwaylandvideobridge

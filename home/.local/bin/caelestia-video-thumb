@@ -1,0 +1,17 @@
+#!/bin/sh
+# caelestia-video-thumb <video>
+# Genera (si hace falta) un fotograma JPG del video y escribe su ruta en stdout.
+# Cache: ~/.cache/caelestia/video-thumbs/<ruta con / cambiado por %>.jpg
+video="$1"
+[ -f "$video" ] || exit 1
+dir="$HOME/.cache/caelestia/video-thumbs"
+name=$(printf '%s' "$video" | sed 's#/#%#g')
+out="$dir/$name.jpg"
+mkdir -p "$dir"
+if [ ! -s "$out" ] || [ "$video" -nt "$out" ]; then
+    tmp="$dir/tmp.$$.jpg"
+    ffmpeg -y -v error -ss 1 -i "$video" -frames:v 1 -vf "scale=1280:-2" "$tmp" 2>/dev/null
+    [ -s "$tmp" ] || ffmpeg -y -v error -ss 0 -i "$video" -frames:v 1 -vf "scale=1280:-2" "$tmp" 2>/dev/null
+    if [ -s "$tmp" ]; then mv "$tmp" "$out"; else rm -f "$tmp"; fi
+fi
+[ -s "$out" ] && printf '%s\n' "$out"

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+COLOR=$(hyprpicker -a)
+
+[ -z "$COLOR" ] && exit 0
+
+notify-send "Color copiado" "$COLOR"

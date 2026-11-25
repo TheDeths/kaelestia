@@ -1,0 +1,5 @@
+[General]
+theme=Default#
+
+[Applications]
+Default%23=Dolphin

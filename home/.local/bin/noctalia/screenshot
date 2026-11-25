@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+DIR="$HOME/Pictures/Screenshots"
+mkdir -p "$DIR"
+
+FILE="$DIR/$(date +'%Y-%m-%d_%H-%M-%S').png"
+
+OPTION=$(printf "󰹑 Región\n󰆞 Pantalla completa\n󰹑 Región + Swappy" | wofi --dmenu --prompt "Captura")
+
+case "$OPTION" in
+*"Región")
+    grim -g "$(slurp)" "$FILE"
+    wl-copy < "$FILE"
+    notify-send "Captura" "Guardada y copiada al portapapeles"
+    ;;
+*"Pantalla")
+    grim "$FILE"
+    wl-copy < "$FILE"
+    notify-send "Captura" "Pantalla completa guardada"
+    ;;
+*"Swappy")
+    grim -g "$(slurp)" - | swappy -f -
+    ;;
+esac
