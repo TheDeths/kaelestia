@@ -7,7 +7,7 @@ git diff --cached --stat
 git diff --cached -- home sistema paquetes
 ~~~
 
-Se recorren únicamente las rutas de configuración seleccionadas en `kaelestia.py`. Se excluyen enlaces simbólicos, archivos con varios enlaces físicos, formatos binarios, historiales y nombres sensibles. El filtro de credenciales reconoce algunos patrones. Revisa también los valores de texto y las rutas a archivos personales que puedan aparecer en tus ajustes. Las listas opcionales de paquetes revelan los nombres de las aplicaciones instaladas.
+Se recorren únicamente las rutas de configuración seleccionadas en `kaelestia.py`. El perfil Fish admite el enlace de Caelestia descrito en la guía de instalación. Se excluyen los demás enlaces simbólicos, los archivos con varios enlaces físicos, los formatos binarios, los historiales y los nombres sensibles. El filtro de credenciales reconoce algunos patrones. Revisa también los valores de texto y las rutas a archivos personales que puedan aparecer en tus ajustes. Las listas opcionales de paquetes revelan los nombres de las aplicaciones instaladas.
 
 Si hubo omisiones, el script imprime la ruta del informe privado en `~/.local/state/kaelestia/`. Para excluir un archivo concreto en una nueva captura, añade, por ejemplo, `--omitir 'home/.config/hypr/local.conf'`. Usa `--repo` para elegir una carpeta nueva cuando ya exista una captura.
 

@@ -2,6 +2,8 @@
 
 ## Pendiente
 
+- Fish reconoce el perfil enlazado de Caelestia, lo incorpora a capturas anteriores con `completar-fish` y restablece el enlace en equipos nuevos.
+
 - El componente Caelestia incluye el ejecutable de Eco y permite incorporarlo a una captura anterior con `completar-eco`.
 
 ## v0.1.0

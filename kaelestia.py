@@ -24,10 +24,13 @@ LOCAL = HOME / ".local/state/kaelestia"
 SYSTEM_STATE = Path("/var/backups/kaelestia")
 ECO_HELPER = ".local/bin/eco-mode"
 ECO_SERVICE = ".config/quickshell/caelestia/services/Eco.qml"
+FISH_CONFIG = ".config/fish"
+FISH_DATA = ".local/share/caelestia/fish"
+FISH_REL_LINK = os.path.relpath(FISH_DATA, Path(FISH_CONFIG).parent)
 GROUPS = {
     "caelestia": (".config/quickshell/caelestia", ".config/caelestia", ECO_HELPER),
     "hyprland": (".config/hypr",),
-    "fish": (".config/fish",),
+    "fish": (FISH_CONFIG,),
     "terminal": (".config/kitty", ".config/alacritty", ".config/foot", ".config/ghostty/config",
                  ".config/starship.toml", ".config/fastfetch/config.jsonc"),
     "escritorio": (".config/waybar", ".config/rofi", ".config/fuzzel", ".config/mako",
@@ -118,11 +121,16 @@ def key_for(group, rel):
 def os_root(group):
     return Path("/") if group == "sistema" else HOME
 
+def is_caelestia_fish_link(base):
+    path = base / FISH_CONFIG
+    return kind(path) == "link" and os.readlink(path) in {str(base / FISH_DATA), FISH_REL_LINK}
+
 def checked_rel(group, rel):
     p = Path(rel)
-    if (group not in GROUPS or p.is_absolute() or ".." in p.parts or p.as_posix() != rel or
+    roots = (FISH_CONFIG, FISH_DATA) if group == "fish" else GROUPS.get(group, ())
+    if (group not in GROUPS or (group == "fish" and rel in roots) or p.is_absolute() or ".." in p.parts or p.as_posix() != rel or
             any(ord(c) < 32 for c in rel) or
-            not any(rel == root or (root != ECO_HELPER and rel.startswith(root + "/")) for root in GROUPS[group])):
+            not any(rel == root or (root != ECO_HELPER and rel.startswith(root + "/")) for root in roots)):
         fail(f"Ruta fuera de la selección: {rel!r}")
     return p
 
@@ -133,6 +141,12 @@ def scan(group, start, skipped):
     start_path = base / start
     try:
         clean_parts(base, start_path)
+        if group == "fish" and start == FISH_CONFIG and is_caelestia_fish_link(base):
+            start_path = base / FISH_DATA
+            clean_parts(base, start_path)
+            if kind(start_path) != "dir":
+                omit(start_path, "destino Fish ausente o no es un directorio regular")
+                return
     except ValueError:
         omit(start_path, "directorio enlazado")
         return
@@ -150,9 +164,13 @@ def scan(group, start, skipped):
                 for child in sorted(p.iterdir()):
                     yield from visit(child)
             elif t == "file":
+                fish_format = group == "fish" and (p.suffix.lower() in {".fish", ".theme"} or p == start_path / "fish_plugins")
+                if group == "fish" and start_path == base / FISH_DATA and not fish_format:
+                    omit(p, "formato fuera de la selección de Fish")
+                    return
                 license_file = group == "caelestia" and p.name.split(".")[0].upper() in {"LICENSE", "LICENCE", "COPYING", "NOTICE"}
                 eco_helper = group == "caelestia" and p == base / ECO_HELPER
-                if not (eco_helper or license_file) and p.suffix.lower().lstrip(".") not in EXT and p.name not in SPECIAL:
+                if not (eco_helper or license_file or fish_format) and p.suffix.lower().lstrip(".") not in EXT and p.name not in SPECIAL:
                     omit(p, "formato fuera de selección")
                     return
                 if p.stat().st_nlink != 1:
@@ -272,6 +290,8 @@ Kaelestia es una configuración personal basada en Caelestia. Conserva las licen
 
 ## Pendiente
 
+- Fish reconoce el perfil enlazado de Caelestia, lo incorpora a capturas anteriores con `completar-fish` y restablece el enlace en equipos nuevos.
+
 - El componente Caelestia incluye el ejecutable de Eco y permite incorporarlo a una captura anterior con `completar-eco`.
 
 ## v0.1.0
@@ -307,6 +327,20 @@ if test -d /etc/xdg/quickshell/caelestia; and not test -e "$HOME/.config/quicksh
     and cp -a -- /etc/xdg/quickshell/caelestia "$HOME/.config/quickshell/caelestia"
 end
 ~~~
+
+## Fish de Caelestia
+
+En algunos equipos, `~/.config/fish` apunta a `~/.local/share/caelestia/fish`. La captura guarda los archivos `.fish`, los temas `.theme` y la lista `fish_plugins` de ese perfil bajo `home/.local/share/caelestia/fish/`. El historial, las variables universales, los archivos filtrados por posibles credenciales y los enlaces internos quedan fuera. Los motivos de omisión aparecen en el informe privado.
+
+Para añadir Fish a una captura existente, usa la versión actual del kit. Sustituye `$captura` por la ruta de tu copia si la variable ya no existe en tu terminal.
+
+~~~fish
+set kit (mktemp -d)
+and gh repo clone TheDeths/kaelestia "$kit"
+and python3 "$kit/kaelestia.py" completar-fish --repo "$captura"
+~~~
+
+Al ejecutar `./instalar.sh --solo fish`, el instalador reutiliza el enlace de Caelestia. Si la ruta de configuración está libre, copia los archivos al perfil y crea un enlace relativo para ese usuario. Si en el equipo de destino ya hay un directorio de Fish normal, aplica allí los ajustes. Un enlace hacia otra ubicación requiere revisión. `./recuperar.sh` conserva un enlace preexistente y retira el que creó esa instalación.
 
 ## Modo Eco
 
@@ -368,7 +402,7 @@ git diff --cached --stat
 git diff --cached -- home sistema paquetes
 ~~~
 
-Se recorren únicamente las rutas de configuración seleccionadas en `kaelestia.py`. Se excluyen enlaces simbólicos, archivos con varios enlaces físicos, formatos binarios, historiales y nombres sensibles. El filtro de credenciales reconoce algunos patrones. Revisa también los valores de texto y las rutas a archivos personales que puedan aparecer en tus ajustes. Las listas opcionales de paquetes revelan los nombres de las aplicaciones instaladas.
+Se recorren únicamente las rutas de configuración seleccionadas en `kaelestia.py`. El perfil Fish admite el enlace de Caelestia descrito en la guía de instalación. Se excluyen los demás enlaces simbólicos, los archivos con varios enlaces físicos, los formatos binarios, los historiales y los nombres sensibles. El filtro de credenciales reconoce algunos patrones. Revisa también los valores de texto y las rutas a archivos personales que puedan aparecer en tus ajustes. Las listas opcionales de paquetes revelan los nombres de las aplicaciones instaladas.
 
 Si hubo omisiones, el script imprime la ruta del informe privado en `~/.local/state/kaelestia/`. Para excluir un archivo concreto en una nueva captura, añade, por ejemplo, `--omitir 'home/.config/hypr/local.conf'`. Usa `--repo` para elegir una carpeta nueva cuando ya exista una captura.
 
@@ -427,6 +461,8 @@ def prepare(args):
         fail(f"El destino ya existe. Elige una carpeta nueva con --repo: {repo}")
     if not repo.parent.is_dir():
         fail("Debe existir el directorio padre del repositorio.")
+    if repo.resolve().is_relative_to(HOME / FISH_DATA):
+        fail("El destino está dentro del perfil Fish de Caelestia.")
     for group, roots in GROUPS.items():
         for r in roots:
             if repo.resolve().is_relative_to(os_root(group) / r):
@@ -441,7 +477,8 @@ def prepare(args):
             for root in roots:
                 for rel, data, mode in scan(group, root, skipped):
                     key = key_for(group, rel)
-                    if any(fnmatchcase(key, pattern) for pattern in args.omitir):
+                    logical = key_for(group, rel.replace(FISH_DATA + "/", FISH_CONFIG + "/", 1)) if group == "fish" else key
+                    if any(fnmatchcase(key, pattern) or fnmatchcase(logical, pattern) for pattern in args.omitir):
                         skipped.append(("omitido a petición", key))
                         continue
                     atomic(repo / key, data, 0o755 if mode & 0o111 else 0o644)
@@ -467,17 +504,20 @@ def prepare(args):
         raise
     print(f"{len(files)} archivos de configuración preparados en {repo}.")
     print("Componentes:", ", ".join(f"{g} ({n})" for g, n in Counter(f["grupo"] for f in files).items()))
-    if skipped:
-        folder = private_folder(LOCAL)
-        report = folder / ("omisiones-" + stamp() + ".json")
-        save_json(report, [{"motivo": why, "ruta": path} for why, path in skipped])
-        print(f"{len(skipped)} omisiones. Informe privado: {report}")
+    report_omissions(skipped)
     if not any(e["ruta"].startswith(".config/quickshell/caelestia/") and e["ruta"].endswith(".qml") for e in files):
         print("Atención: la captura no contiene los módulos QML de Caelestia. Comprueba su ruta antes de publicar.")
     caelestia_paths = {e["ruta"] for e in files if e["grupo"] == "caelestia"}
     if ECO_SERVICE in caelestia_paths and ECO_HELPER not in caelestia_paths:
         print("Eco.qml está en la captura y falta ~/.local/bin/eco-mode. Revisa el origen y las omisiones.")
     print("Revisa los cambios con git diff --cached antes de publicar.")
+
+def report_omissions(skipped):
+    if skipped:
+        folder = private_folder(LOCAL)
+        report = folder / ("omisiones-" + stamp() + ".json")
+        save_json(report, [{"motivo": why, "ruta": path} for why, path in skipped])
+        print(f"{len(skipped)} omisiones. Informe privado: {report}")
 
 def stamp():
     return datetime.now().strftime("%Y%m%d-%H%M%S-%f") + "-" + uuid.uuid4().hex[:6]
@@ -553,6 +593,17 @@ def revisions(state):
 def restore(folder, rec, base, preview):
     log = folder / "registro.json"
     for entry in reversed(rec["archivos"][:rec["iniciados"]]):
+        if entry.get("crear_enlace_fish"):
+            link = base / FISH_CONFIG
+            clean_parts(base, link)
+            if kind(link) == "link" and os.readlink(link) == FISH_REL_LINK:
+                identity = entry.get("identidad")
+                current = link.lstat()
+                if identity is None or identity == [current.st_dev, current.st_ino]:
+                    print("Retirar enlace creado " + FISH_CONFIG)
+                    if not preview:
+                        link.unlink()
+            continue
         rel = str(checked_rel(entry["grupo"], entry["ruta"]))
         dest = base / rel
         current, mode = read_current(base, rel)
@@ -586,6 +637,20 @@ def install(args, base, state):
                and (not args.solo or e["grupo"] == args.solo)]
     if not entries:
         fail("La captura no contiene archivos para esa selección.")
+    fish_roots = {FISH_DATA if e["ruta"].startswith(FISH_DATA + "/") else FISH_CONFIG
+                  for e in entries if e["grupo"] == "fish"}
+    create_fish_link = False
+    if fish_roots:
+        if len(fish_roots) != 1:
+            fail("El manifiesto mezcla dos ubicaciones de Fish.")
+        fish_source = fish_roots.pop()
+        clean_parts(base, base / FISH_CONFIG)
+        config_kind = kind(base / FISH_CONFIG)
+        linked = is_caelestia_fish_link(base)
+        if config_kind not in {"missing", "dir"} and not linked:
+            fail("Revisa el destino existente de ~/.config/fish antes de instalar Fish.")
+        create_fish_link = config_kind == "missing" and fish_source == FISH_DATA
+        fish_dest = FISH_DATA if linked or create_fish_link else FISH_CONFIG
     jobs = []
     for e in entries:
         rel = e["ruta"]
@@ -596,6 +661,8 @@ def install(args, base, state):
         new = src.read_bytes()
         if not args.sistema:
             new = new.replace((HOME_MARK + "/").encode(), os.fsencode(str(HOME) + "/"))
+        if e["grupo"] == "fish":
+            rel = str(Path(fish_dest) / Path(rel).relative_to(fish_source))
         current, mode = read_current(base, rel)
         after_mode = e["modo"] if mode is None else e["modo"] & (mode | 0o700)
         before, after = signature(current, mode), fingerprint(new, after_mode)
@@ -606,6 +673,9 @@ def install(args, base, state):
         jobs.append(({"grupo": e["grupo"], "ruta": rel, "antes": before, "despues": after,
                       "propietario": owner}, current, new))
         print(("Crear " if current is None else "Actualizar ") + rel)
+    if create_fish_link:
+        jobs.append(({"grupo": "fish", "ruta": FISH_CONFIG, "crear_enlace_fish": True}, None, None))
+        print(f"Crear enlace {FISH_CONFIG} → {FISH_DATA}")
     if not jobs or args.ver:
         print(f"{len(jobs)} archivos con cambios.")
         return
@@ -623,6 +693,23 @@ def install(args, base, state):
     try:
         for e, old, new in jobs:
             rel = e["ruta"]
+            if e.get("crear_enlace_fish"):
+                link = base / FISH_CONFIG
+                clean_parts(base, link)
+                link.parent.mkdir(parents=True, exist_ok=True)
+                if kind(link) != "missing":
+                    fail(f"El destino cambió durante la instalación: {link}")
+                rec["iniciados"] += 1
+                save_json(log, rec)
+                try:
+                    link.symlink_to(FISH_REL_LINK, target_is_directory=True)
+                except OSError:
+                    rec["iniciados"] -= 1
+                    save_json(log, rec)
+                    raise
+                created = link.lstat()
+                e["identidad"] = [created.st_dev, created.st_ino]
+                continue
             if signature(*read_current(base, rel)) != e["antes"]:
                 fail(f"El archivo cambió durante la instalación: {rel}")
             rec["iniciados"] += 1
@@ -661,10 +748,14 @@ def document(repo):
     stage = []
     legacy = {
         "kaelestia.py": {"9e271e7568ed92c3b7f7abe4324d927fd08bd244bb5673de5592517ae391273f",
-                         "e0a00263987df8169e9b9cc7817b81e60f9db49e8e6291aaaa7cc5572724728a"},
+                         "e0a00263987df8169e9b9cc7817b81e60f9db49e8e6291aaaa7cc5572724728a",
+                         "b611c6805e8ed89d4dcd37e949195df100d59a9a3e4629cdefae874391ef720d"},
+        "docs/PUBLICACION.md": {"fcb2b77f7987e2c016ae87244c7c8d6f616acb8d507d63efac677c4a0af90043"},
         "README.md": {"57a1acfcf261db293c88b14b229e5d2520fa0d1440cecc86474188339de4b500"},
-        "CHANGELOG.md": {"ab86e8ff5455ba88c07a323dc47ae9241554a716370debecc47058b1f6017332"},
-        "docs/INSTALACION.md": {"3a4df74f6a4baadae0f8b8db1aee824c5d210a026e88747187b183b9356b5e39"},
+        "CHANGELOG.md": {"ab86e8ff5455ba88c07a323dc47ae9241554a716370debecc47058b1f6017332",
+                         "deaad05d173cb8debece9630637f8014495bc92aa87b7fb67eaaf3643cebf67b"},
+        "docs/INSTALACION.md": {"3a4df74f6a4baadae0f8b8db1aee824c5d210a026e88747187b183b9356b5e39",
+                                "e003430bd11703408772c129168e4751938f14b290e0ce50d2e5b32421779c54"},
     }
     files = {name: contents.encode("utf-8") for name, contents in DOCUMENTS.items()}
     files["kaelestia.py"] = SOURCE.read_bytes()
@@ -692,17 +783,27 @@ def document(repo):
         git_run(repo, "add", "--", *stage)
     print("Guías y herramienta revisadas. Comprueba git diff --cached.")
 
-def complete_eco(repo):
+def complete_component(repo, group):
     repo = repo.resolve()
     manifest_file = repo / "kaelestia.json"
     if kind(manifest_file) != "file":
         fail("Se necesita el manifiesto regular de una captura existente.")
     entries = manifest(repo)
-    known = {e["ruta"]: e for e in entries if e["grupo"] == "caelestia"}
+    known = {e["ruta"]: e for e in entries if e["grupo"] == group}
+    if group == "fish":
+        skipped = []
+        candidates = {rel: (data, mode) for rel, data, mode in scan(group, FISH_CONFIG, skipped)}
+        report_omissions(skipped)
+        if not candidates:
+            fail("No se encontró ningún ajuste exportable de Fish.")
+        if len({rel.startswith(FISH_DATA + "/") for rel in (*known, *candidates)}) > 1:
+            fail("La ubicación de Fish cambió respecto a la captura. Revisa ambas ubicaciones.")
+    else:
+        candidates = {ECO_SERVICE: None, ECO_HELPER: None}
     additions = []
     paths = []
-    for rel in (ECO_SERVICE, ECO_HELPER):
-        name = key_for("caelestia", rel)
+    for rel, contents in candidates.items():
+        name = key_for(group, rel)
         path = repo / name
         clean_parts(repo, path)
         target = kind(path)
@@ -718,28 +819,32 @@ def complete_eco(repo):
             continue
         if target not in {"file", "missing"}:
             fail("Ruta especial en la captura: " + name)
-        skipped = []
-        rows = list(scan("caelestia", rel, skipped)) if kind(HOME / rel) != "dir" else []
-        if len(rows) != 1 or rows[0][0] != rel:
-            reason = skipped[0][0] if skipped else "ausente o no es un archivo regular"
-            fail(f"No se pudo incorporar {rel} ({reason}).")
-        _, data, mode = rows[0]
+        if contents is None:
+            skipped = []
+            rows = list(scan(group, rel, skipped)) if kind(HOME / rel) != "dir" else []
+            if len(rows) != 1 or rows[0][0] != rel:
+                reason = skipped[0][0] if skipped else "ausente o no es un archivo regular"
+                fail(f"No se pudo incorporar {rel} ({reason}).")
+            _, data, mode = rows[0]
+        else:
+            data, mode = contents
         if target == "file" and path.read_bytes() != data:
             fail("La copia local contiene otra versión. Revisa " + name)
         paths.append(name)
         additions.append((rel, data, mode))
 
-    # Primero validamos ambos archivos. Una interrupción antes de escribir el
+    # Primero validamos los archivos. Una interrupción antes de escribir el
     # manifiesto deja copias que se pueden reconocer por su contenido al reintentar.
     document(repo)
     if additions:
         obj = json.loads(manifest_file.read_bytes())
         for rel, data, mode in additions:
-            atomic(repo / key_for("caelestia", rel), data, 0o755 if mode & 0o111 else 0o644)
-            obj["archivos"].append({"grupo": "caelestia", "ruta": rel, "modo": mode})
+            atomic(repo / key_for(group, rel), data, 0o755 if mode & 0o111 else 0o644)
+            obj["archivos"].append({"grupo": group, "ruta": rel, "modo": mode})
         save_json(manifest_file, obj)
     git_run(repo, "add", "--", "kaelestia.json", *paths)
-    print(f"Eco incluido. {len(entries) + len(additions)} archivos de configuración en {repo}.")
+    label = "Fish" if group == "fish" else "Eco"
+    print(f"{label} incluido. {len(entries) + len(additions)} archivos de configuración en {repo}.")
 
 TARGET = "TheDeths/kaelestia"
 API = "repos/" + TARGET
@@ -929,7 +1034,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="accion", required=True)
     commands.add_parser("inventario", help="muestra nombres de componentes y distribución")
-    for action in ["preparar", "instalar", "recuperar", "paquetes", "publicar", "documentar", "completar-eco", "release"]:
+    for action in ["preparar", "instalar", "recuperar", "paquetes", "publicar", "documentar", "completar-eco", "completar-fish", "release"]:
         p = commands.add_parser(action)
         default = SOURCE.parent if action == "release" and (SOURCE.parent / "CHANGELOG.md").is_file() else DEFAULT_REPO
         p.add_argument("--repo", type=Path, default=default)
@@ -956,10 +1061,10 @@ def main():
     if args.accion == "documentar":
         document(args.repo)
         return
-    if args.accion == "completar-eco":
+    if args.accion in {"completar-fish", "completar-eco"}:
         if os.geteuid() == 0:
-            fail("Ejecuta completar-eco con tu usuario habitual, sin sudo.")
-        complete_eco(args.repo)
+            fail(f"Ejecuta {args.accion} con tu usuario habitual, sin sudo.")
+        complete_component(args.repo, "fish" if args.accion == "completar-fish" else "caelestia")
         return
     if args.accion == "release":
         release(args.repo, args.etiqueta)

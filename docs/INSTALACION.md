@@ -25,6 +25,20 @@ if test -d /etc/xdg/quickshell/caelestia; and not test -e "$HOME/.config/quicksh
 end
 ~~~
 
+## Fish de Caelestia
+
+En algunos equipos, `~/.config/fish` apunta a `~/.local/share/caelestia/fish`. La captura guarda los archivos `.fish`, los temas `.theme` y la lista `fish_plugins` de ese perfil bajo `home/.local/share/caelestia/fish/`. El historial, las variables universales, los archivos filtrados por posibles credenciales y los enlaces internos quedan fuera. Los motivos de omisión aparecen en el informe privado.
+
+Para añadir Fish a una captura existente, usa la versión actual del kit. Sustituye `$captura` por la ruta de tu copia si la variable ya no existe en tu terminal.
+
+~~~fish
+set kit (mktemp -d)
+and gh repo clone TheDeths/kaelestia "$kit"
+and python3 "$kit/kaelestia.py" completar-fish --repo "$captura"
+~~~
+
+Al ejecutar `./instalar.sh --solo fish`, el instalador reutiliza el enlace de Caelestia. Si la ruta de configuración está libre, copia los archivos al perfil y crea un enlace relativo para ese usuario. Si en el equipo de destino ya hay un directorio de Fish normal, aplica allí los ajustes. Un enlace hacia otra ubicación requiere revisión. `./recuperar.sh` conserva un enlace preexistente y retira el que creó esa instalación.
+
 ## Modo Eco
 
 Si el modo Eco está instalado, el componente `caelestia` también recoge el script ejecutable `~/.local/bin/eco-mode`. Una reparación con `--solo caelestia` restaura el servicio QML y el ejecutable. Las herramientas de energía, brillo y monitor que use tu equipo deben estar instaladas.
